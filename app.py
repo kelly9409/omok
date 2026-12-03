@@ -3,6 +3,18 @@ from omok_utils import *
 
 st.set_page_config(page_title='오목', layout='wide')   # 15칸이 들어가게 넓은 화면
 
+# [모바일] 휴대폰(폭 640px 이하)에서도 15칸을 한 줄에 : 열이 세로로 쌓이지 않게
+st.markdown('''
+<style>
+@media (max-width: 640px) {
+  div[data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; gap: 2px !important; }
+  div[data-testid="stHorizontalBlock"] > div { min-width: 0 !important; flex: 1 1 0 !important; width: auto !important; }
+  div[data-testid="stHorizontalBlock"] button { padding: 0 !important; min-height: 1.6rem !important; }
+  div[data-testid="stVerticalBlock"] { gap: 3px !important; }
+}
+</style>
+''', unsafe_allow_html=True)
+
 MARK = {BLACK: '⚫', WHITE: '⚪', EMPTY: '　'}     # 판 글자 → 버튼에 보일 모양
 
 def new_game(first):                              # 새 판 : 먼저 둘 돌을 받아 시작
